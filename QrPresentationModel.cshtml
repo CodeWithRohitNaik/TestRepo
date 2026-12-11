@@ -1,0 +1,137 @@
+﻿@using Boeing.DRWF.App.Extensions
+@model Boeing.DRWF.App.Models.QrPresentationModel
+@using (Html.BeginForm("Save", "QrPresentation", FormMethod.Post, new {
+	@class = "",
+	id = "FormQrPresentationModel"
+})) {
+	@Html.AntiForgeryToken()
+	@Html.HiddenFor(m => m.DefRepId)
+	<div class="navbar">
+		<div></div>
+		<div>
+			<button class="btn btn-primary" disabled name="save" style="display: inline-block" type="button"><em class="fa fa-save"></em>Save </button>
+			<button class="btn btn-primary" style="display: inline-block" name="createPresentation" type="button"><em class="fa fa-file-movie-o"></em>Create Presentation</button>
+		</div>
+	</div>
+    <div class="card-body ">
+        <div class="row">
+            @Html.DrwfLabelFor(m => m.Mbr, new { @class = "col-md-2" })
+            <div class="col-md-2">
+                @Html.TextBoxFor(m => m.Mbr, new { @class = "form-control", @readonly = true })
+            </div>
+            @Html.DrwfLabelFor(m => m.Rcn, new { @class = "col-md-2" })
+            <div class="col-md-2">
+                @Html.TextBoxFor(m => m.Rcn, new { @class = "form-control", @readonly = true })
+            </div>
+            @Html.DrwfLabelFor(m => m.Type, new { @class = "col-md-2" })
+            <div class="col-md-2">
+                @Html.TextBoxFor(m => m.Type, new { @class = "form-control", @readonly = true })
+            </div>
+        </div>
+        <div class="row">
+            @Html.DrwfLabelFor(m => m.Title, new { @class = "col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(m => m.Title, new { @class = "form-control" })
+            </div>
+        </div>
+        <div class="row">
+            @Html.DrwfLabelFor(m => m.BoeingCogBemsId, new { @class = "col-md-2" })
+            <div class="col-md-2">
+                @Html.TextBoxFor(m => m.BoeingCogBemsId, new { @class = "w-100", @readonly = true })
+            </div>
+            @Html.DrwfLabelFor(m => m.C17DivisionEngineerBemsId, new { @class = "col-md-2" })
+            <div class="col-md-2">
+                @Html.TextBoxFor(m => m.C17DivisionEngineerBemsId, new { @class = "w-100", @readonly = true })
+            </div>
+            @Html.DrwfLabelFor(m => m.C17DrFocalBemsId, new { @class = "col-md-2" })
+            <div class="col-md-2">
+                @Html.TextBoxFor(m => m.C17DrFocalBemsId, new { @class = "w-100", @readonly = true })
+            </div>
+        </div>
+        <div class="row">
+            @Html.DrwfLabelFor(m => m.AssignedBase, new { @class = "col-md-2" })
+            <div class="col-md-2">
+                @Html.TextBoxFor(m => m.AssignedBase, new { @class = "form-control", @readonly = true })
+            </div>
+            @Html.DrwfLabelFor(m => m.Fuse, new { @class = "col-md-2" })
+            <div class="col-md-2">
+                @Html.TextBoxFor(m => m.Fuse, new { @class = "form-control", @readonly = true })
+            </div>
+            @Html.DrwfLabelFor(m => m.PNum, new { @class = "col-md-2" })
+            <div class="col-md-2">
+                @Html.TextBoxFor(m => m.PNum, new { @class = "form-control", @readonly = true })
+            </div>
+        </div>
+        <div class="row">
+            @Html.DrwfLabelFor(m => m.CmtNumber, new { @class = "col-md-2" })
+            <div class="col-md-2">
+                @Html.TextBoxFor(m => m.CmtNumber, new { @class = "form-control", @readonly = true })
+            </div>
+            @Html.DrwfLabelFor(m => m.SibNumber, new { @class = "col-md-2" })
+            <div class="col-md-2">
+                @Html.TextBoxFor(m => m.SibNumber, new { @class = "form-control", @readonly = true })
+            </div>
+            @Html.DrwfLabelFor(m => m.MicapPartStatement, new { @class = "col-md-2" })
+            <div class="col-md-2">
+                @Html.TextBoxFor(m => m.MicapPartStatement, new { @class = "form-control", @readonly = true })
+            </div>
+        </div>
+        <div class="row">
+            @Html.DrwfLabelFor(m => m.Problem, new { @class = "col-md-2" })
+            <div class="col-md-10">
+                @Html.DrwfTextAreaFor(m => m.Problem, new { @class = "form-control" })
+            </div>
+        </div>
+        <div class="row">
+            @Html.DrwfLabelFor(m => m.ProblemBrief, new { @class = "col-md-2" })
+            <div class="col-md-10">
+                @Html.DrwfTextAreaFor(m => m.ProblemBrief, new { @class = "form-control" })
+            </div>
+        </div>
+        <div class="row">
+            @Html.DrwfLabelFor(m => m.NewDR, new { @class = "col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(m => m.NewDR, new { @class = "form-control" })
+            </div>
+        </div>
+        <div class="row">
+            @Html.DrwfLabelFor(m => m.Recommendation, new { @class = "col-md-2" })
+            <div class="col-md-10">
+                @Html.DrwfTextAreaFor(m => m.Recommendation, new { @class = "form-control" })
+            </div>
+        </div>
+        <div class="row">
+            @Html.DrwfLabelFor(m => m.SpoCogConcurrenceObtained, new { @class = "col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(m => m.SpoCogConcurrenceObtained, new { @class = "form-control" })
+            </div>
+        </div>
+        <div class="row">
+            @Html.DrwfLabelFor(m => m.ClosureRecommendation, new { @class = "col-md-2" })
+            <div class="col-md-10">
+                @Html.DrwfTextAreaFor(m => m.ClosureRecommendation, new { @class = "form-control" })
+            </div>
+        </div>
+        <div class="row">
+            @Html.DrwfLabelFor(m => m.StatusQuo, new { @class = "col-md-2" })
+            <div class="col-md-2">
+                @Html.TextBoxFor(m => m.StatusQuo)
+            </div>
+            @Html.DrwfLabelFor(m => m.StatusQuoDate, new { @class = "col-md-2" })
+            <div class="col-md-2">
+                @Html.Kendo().DatePickerFor(m => m.StatusQuoDate)
+            </div>
+        </div>
+        <div id="QRShowAllPartsToggle">
+            @Html.TextBoxFor(m => m.QrShowAllParts)
+            @Html.LabelFor(m => m.QrShowAllParts)
+        </div>
+        @Html.EditorFor(m => m.DefRep.DefRepParts)
+        <div class="card-RootCauseFinding mb-1 text-sm" id="grid-RootCauseFinding-@Model.DefRepId"></div>
+        <div class="card-Recommended mb-1 text-sm" id="grid-RecommendedFix-@Model.DefRepId"></div>
+        <div class="card-CompletedSinceLastReview mb-1 text-sm" id="grid-CompletedSinceLastReview-@Model.DefRepId"></div>
+        <div class="card-CurrentStatus mb-1 text-sm" id="grid-CurrentStatus-@Model.DefRepId"></div>
+        <div class="card-NextSteps mb-1 text-sm" id="grid-NextSteps-@Model.DefRepId"></div>
+        <div class="card-Upload mb-1 text-sm" id="grid-Upload-@Model.DefRepId"></div>
+    </div>
+}
